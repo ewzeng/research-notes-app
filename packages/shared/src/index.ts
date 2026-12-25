@@ -121,7 +121,7 @@ export interface SessionState {
   sidebarWidth: number;
   sourceRatio: number;
   sidebarCollapsed: boolean;
-  pdfByNote: Record<string, { page: number; offset: number; zoom: string }>;
+  pdfByNote: Record<string, { page: number; offset: number; left?: number; zoom: string }>;
 }
 
 export type UiCommand =

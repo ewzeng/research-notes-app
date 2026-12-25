@@ -32,13 +32,14 @@ describe("WorkspaceStore", () => {
     const preambleFile = path.join(project.directory, "preamble.tex");
     const originalPreamble = await readFile(preambleFile, "utf8");
     const oldStyle = (await readFile(styleFile, "utf8"))
-      .replace("markup v3", "markup v1")
+      .replace("markup v4", "markup v1")
       .replace("  colback=red!1,\n", "  title=Incorrect,\n  fonttitle=\\bfseries,\n  coltitle=red!68!black,\n  colback=red!1,\n")
       .replace("  after skip=2pt,\n", "  after skip=2pt,\n  borderline west={1.4pt}{0pt}{red!70!black}\n");
     await writeFile(styleFile, oldStyle);
     await new WorkspaceStore(workspaceRoot).initialize();
     const updatedStyle = await readFile(styleFile, "utf8");
-    expect(updatedStyle).toContain("markup v3");
+    expect(updatedStyle).toContain("markup v4");
+    expect(updatedStyle).toContain("oversize");
     expect(updatedStyle).toContain("parbox=false");
     expect(updatedStyle).not.toContain("title=Incorrect");
     expect(updatedStyle).not.toContain("borderline west");

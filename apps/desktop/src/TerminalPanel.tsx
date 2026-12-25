@@ -12,7 +12,7 @@ export function TerminalPanel({ onReady, backgroundColor }: { onReady?: (element
     if (!host.current) return;
     const terminal = new Terminal({
       cursorBlink: true,
-      fontFamily: '"Cascadia Mono", "JetBrains Mono", Consolas, monospace',
+      fontFamily: '"Iosevka Nerd Font Mono", "Iosevka Nerd Font", "Cascadia Mono", "JetBrains Mono", Consolas, monospace',
       fontSize: 14,
       lineHeight: 1.15,
       allowProposedApi: false,

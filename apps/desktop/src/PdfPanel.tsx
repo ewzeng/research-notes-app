@@ -18,7 +18,7 @@ export function PdfPanel({ api, noteId, version, initialView, jump, onNoteLink, 
   jump: PdfJump | undefined;
   onNoteLink(noteId: string, anchor: string): void;
   onPdfPoint(position: { page: number; x: number; y: number }): void;
-  onViewChange(value: { page: number; offset: number; zoom: string }): void;
+  onViewChange(value: PdfViewState): void;
   onReady: ((element: HTMLElement) => void) | undefined;
 }) {
   const container = useRef<HTMLDivElement>(null);
@@ -57,13 +57,14 @@ export function PdfPanel({ api, noteId, version, initialView, jump, onNoteLink, 
       setZoom(savedView.zoom);
       requestAnimationFrame(() => {
         containerElement.scrollTop = savedView.offset;
+        containerElement.scrollLeft = savedView.left ?? 0;
         const restored = capturePdfView(viewer, containerElement);
         viewRef.current = restored;
         onViewChange(restored);
       });
     });
     eventBus.on("pagechanging", ({ pageNumber }: { pageNumber: number }) => {
-      const next = { page: pageNumber, offset: container.current?.scrollTop ?? 0, zoom: viewer.currentScaleValue };
+      const next = { page: pageNumber, offset: container.current?.scrollTop ?? 0, left: container.current?.scrollLeft ?? 0, zoom: viewer.currentScaleValue };
       viewRef.current = next;
       onViewChange(next);
     });

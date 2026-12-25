@@ -67,9 +67,14 @@ export class WorkspaceStore {
             .replace(boxPrefix, withParagraphLayout)
             .replace("% Research Notes incorrect-section markup v2", "% Research Notes incorrect-section markup v3");
         }
+        if (style.includes("% Research Notes incorrect-section markup v3")) {
+          style = style
+            .replace("  after skip=2pt,\n}", "  after skip=2pt,\n  oversize,\n}")
+            .replace("% Research Notes incorrect-section markup v3", "% Research Notes incorrect-section markup v4");
+        }
         const additions = [
           ...(style.includes("\\renewcommand{\\maketitle}{}") ? [] : ["\\renewcommand{\\maketitle}{}"]),
-          ...(style.includes("% Research Notes incorrect-section markup v3") ? [] : [RESEARCH_NOTES_INCORRECT_STYLE.trim()])
+          ...(style.includes("% Research Notes incorrect-section markup v4") ? [] : [RESEARCH_NOTES_INCORRECT_STYLE.trim()])
         ];
         if (additions.length) style = `${style.trimEnd()}\n${additions.join("\n")}\n`;
         if (style !== originalStyle) {

@@ -4,6 +4,7 @@ export const DEFAULT_PREAMBLE = String.raw`% Shared project preamble.
 \usepackage{newpxtext}
 \usepackage{newpxmath}
 \usepackage{graphicx}
+\usepackage{float}
 \usepackage{xcolor}
 \usepackage{hyperref}
 \usepackage{parskip} % paragraph spacing and list spacing for note-style prose
@@ -12,10 +13,84 @@ export const DEFAULT_PREAMBLE = String.raw`% Shared project preamble.
 \newtheorem{proposition}[theorem]{Proposition}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
+
+% Macros for Greek Letters
+\renewcommand{\a}{\alpha}
+\renewcommand{\b}{\beta}
+\renewcommand{\d}{\delta}
+\newcommand{\D}{\Delta}
+\newcommand{\e}{\varepsilon}
+\newcommand{\g}{\gamma}
+\newcommand{\G}{\Gamma}
+\renewcommand{\l}{\lambda}
+\renewcommand{\L}{\Lambda}
+\newcommand{\s}{\sigma}
+\renewcommand{\th}{\theta}
+\renewcommand{\o}{\omega}
+\renewcommand{\O}{\Omega}
+\renewcommand{\t}{\tau}
+\newcommand{\var}{\varphi}
+\newcommand{\z}{\zeta}
+
+% Macros for math cal letters
+\newcommand{\cA}{{\mathcal A}}
+\newcommand{\cB}{{\mathcal B}}
+\newcommand{\cC}{{\mathcal C}}
+\newcommand{\cD}{{\mathcal D}}
+\newcommand{\cE}{{\mathcal E}}
+\newcommand{\cF}{{\mathcal F}}
+\newcommand{\cH}{{\mathcal H}}
+\newcommand{\cI}{{\mathcal I}}
+\newcommand{\cK}{{\mathcal K}}
+\newcommand{\cL}{{\mathcal L}}
+\newcommand{\cM}{{\mathcal M}}
+\newcommand{\cN}{{\mathcal N}}
+\newcommand{\cO}{{\mathcal O}}
+\newcommand{\cP}{{\mathcal P}}
+\newcommand{\cS}{{\mathcal S}}
+\newcommand{\cT}{{\mathcal T}}
+\newcommand{\cU}{{\mathcal U}}
+\newcommand{\cV}{{\mathcal V}}
+\newcommand{\cW}{{\mathcal W}}
+\newcommand{\cY}{{\mathcal Y}}
+
+% Macros for blackboard bold letters
+\newcommand{\bZ}{{\mathbb Z}}
+\newcommand{\bP}{{\mathbb P}}
+\newcommand{\bE}{{\mathbb E}}
+\newcommand{\bR}{{\mathbb R}}
+\newcommand{\bC}{{\mathbb C}}
+\newcommand{\bT}{{\mathbb T}}
+\newcommand{\bN}{{\mathbb N}}
+\newcommand{\bQ}{{\mathbb Q}}
+\newcommand{\bF}{{\mathbb F}}
+\newcommand{\bS}{{\mathbb S}}
+
+% Other macros
+\newcommand{\sepline}{%
+  \par\noindent\rule{\linewidth}{1pt}\par%
+}
+\renewcommand{\i}{\infty}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\spann}{span}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Sparse}{Sparse}
+\DeclareMathOperator{\Ball}{Ball}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\Tr}{tr}
+\DeclareMathOperator{\partition}{part}
+
+% Sans serif E
+\newcommand{\ssE}{{\text{\sffamily E}}}
+
+% Unitalized d for integrals
+\newcommand*\diff{\mathop{}\!\mathrm{d}}
+\newcommand*\Diff[1]{\mathop{}\!\mathrm{d^#1}}
 `;
 
-
-export const RESEARCH_NOTES_INCORRECT_STYLE = String.raw`% Research Notes incorrect-section markup v3
+export const RESEARCH_NOTES_INCORRECT_STYLE = String.raw`% Research Notes incorrect-section markup v4
 \RequirePackage[most]{tcolorbox}
 \newtcolorbox{researchincorrect}{
   enhanced,
@@ -31,6 +106,7 @@ export const RESEARCH_NOTES_INCORRECT_STYLE = String.raw`% Research Notes incorr
   bottom=5pt,
   before skip=8pt,
   after skip=2pt,
+  oversize,
 }
 \NewDocumentCommand{\researchincorrectcomment}{m}{%
   \par\smallskip\noindent\hfill
